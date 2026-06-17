@@ -1,0 +1,17 @@
+[project]
+name = "time-capsule"
+version = "1.0.0"
+description = "Write encrypted messages to your future self"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=41.0",
+]
+
+[project.scripts]
+time-capsule = "time_capsule:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
