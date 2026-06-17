@@ -45,6 +45,14 @@ Output:
    Message len: 51 chars
 ```
 
+#### Tag Your Capsules
+
+Organize capsules with tags for easy filtering:
+
+```bash
+time-capsule seal "Remember this feeling!" 2027-06-01 --title "Graduation" --tags personal milestone
+```
+
 ### List Your Capsules
 
 ```bash
@@ -57,10 +65,27 @@ time-capsule list
 ============================================================
 
   [a3f8b2c9d1e4]  New Year's Resolution
-    Unlock: 2027-01-01  |  🔒 Sealed (180 days left)
+    Unlock: 2027-01-01  |  🔒 Sealed (6 months left)
 
   [b7e1c4d5f6a8]  Birthday Surprise
     Unlock: 2026-12-25  |  🔓 READY TO OPEN
+```
+
+#### Sorting & Filtering
+
+```bash
+# Sort by creation date, title, or ID
+time-capsule list --sort created
+time-capsule list --sort title
+
+# Filter by tag
+time-capsule list --filter-tag personal
+
+# Compact one-line format
+time-capsule list --compact
+
+# Show opened capsules too
+time-capsule list --all
 ```
 
 ### Open a Ready Capsule
@@ -79,6 +104,52 @@ time-capsule open
   Happy birthday! Remember this day? You sealed this 6 months ago!
 
 ============================================================
+```
+
+### Edit a Sealed Capsule
+
+Made a mistake or changed your mind? Edit any capsule that hasn't been opened yet:
+
+```bash
+# Change the title
+time-capsule edit a3f8b2c9d1e4 --title "Updated Title"
+
+# Change the message
+time-capsule edit a3f8b2c9d1e4 --message "New and improved message!"
+
+# Change the unlock date
+time-capsule edit a3f8b2c9d1e4 --unlock-date 2028-01-01
+
+# All at once
+time-capsule edit a3f8b2c9d1e4 --title "New Title" --message "New msg" --unlock-date 2028-06-01
+```
+
+### View Statistics
+
+```bash
+time-capsule stats
+```
+
+```
+📊 Time Capsule Statistics
+
+  Total capsules:    5
+  Opened:            2
+  Still sealed:      3
+  🔓 Ready to open:  1
+  Next unlock:       2026-12-25 (6 months)
+
+  Tags:
+    🏷️  personal: 3 capsules
+    🏷️  goals: 2 capsules
+```
+
+### Export Capsule Metadata
+
+Export a JSON backup of your capsule metadata (not decrypted messages):
+
+```bash
+time-capsule export capsules-backup.json
 ```
 
 ### Check for Newly Openable Capsules
@@ -107,22 +178,29 @@ Add an extra layer of encryption with a password:
 ```bash
 time-capsule seal "My secret..." 2027-06-01 --password "supersecret"
 time-capsule open --password "supersecret"
+time-capsule edit a3f8b2c9d1e4 --title "New" --password "supersecret"
 ```
 
 ## 🎯 Features
 
 - 🔐 **Encrypted storage** — Messages are encrypted with Fernet symmetric encryption
 - 📅 **Date-locked** — Capsules can only be opened on or after the unlock date
-- 💻 **CLI-first** — Beautiful terminal output with emoji indicators
+- 💻 **CLI-first** — Beautiful terminal output with emoji indicators and rich tables
 - 🔑 **Optional password** — Add an extra layer of security
 - ✅ **Cron-friendly** — `time-capsule check` is perfect for automated daily checks
-- 🪶 **Lightweight** — Single dependency (`cryptography`), stores data locally
+- 🪶 **Lightweight** — Minimal dependencies, stores data locally
 - 🔒 **Private** — All data stored in `~/.time-capsule/` with 600 permissions
+- ✏️ **Editable** — Edit title, message, or unlock date of sealed capsules
+- 🏷️ **Tagging** — Organize capsules with tags and filter by them
+- 📊 **Statistics** — View stats about your capsule collection
+- 📤 **Export** — Export capsule metadata to JSON for backup
+- 🎨 **Rich output** — Beautiful colored tables when `rich` is installed (graceful fallback)
 
 ## 🛠️ Tech Stack
 
 - Python 3.10+
 - [cryptography](https://cryptography.io/) for Fernet encryption
+- [rich](https://rich.readthedocs.io/) for beautiful terminal output (optional but recommended)
 - Zero configuration — works out of the box
 
 ## 📁 Data Storage
